@@ -1,340 +1,140 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Barbearia Santo André — cortes masculinos, barba com toalha quente e atendimento profissional.">
-  <title>Barbearia Santo André | Estilo em cada detalhe</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #10100f; --panel: #191917; --panel2: #22221f; --gold: #c9a56a;
-      --cream: #f2eee7; --muted: #aaa49a; --line: rgba(255,255,255,.11);
-      --green: #25d366; --max: 1160px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body { background: var(--bg); color: var(--cream); font-family: "DM Sans", sans-serif; line-height: 1.6; }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; }
-    .container { width: min(var(--max), calc(100% - 44px)); margin: auto; }
-    .topline { height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-    header { position: fixed; z-index: 50; top: 3px; left: 0; width: 100%; background: rgba(16,16,15,.86); backdrop-filter: blur(16px); border-bottom: 1px solid transparent; transition: .3s; }
-    header.scrolled { border-color: var(--line); background: rgba(16,16,15,.96); }
-    .nav { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .04em; }
-    .brand-mark { width: 42px; height: 42px; border: 1px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-family: Georgia,serif; font-size: 23px; border-radius: 50%; }
-    .brand small { display: block; color: var(--muted); font-size: 9px; letter-spacing: .25em; font-weight: 500; }
-    .nav-links { display: flex; align-items: center; gap: 30px; color: #d6d0c7; font-size: 13px; }
-    .nav-links a { transition: color .2s; } .nav-links a:hover { color: var(--gold); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 20px; border: 1px solid var(--gold); background: var(--gold); color: #17130d; border-radius: 3px; font-weight: 700; font-size: 13px; transition: transform .25s, background .25s, box-shadow .25s; cursor: pointer; }
-    .btn:hover { transform: translateY(-3px); background: #dfbd85; box-shadow: 0 10px 28px rgba(201,165,106,.2); }
-    .btn-outline { background: transparent; color: var(--cream); }
-    .btn-outline:hover { color: #17130d; }
-    .menu-toggle { display: none; background: none; border: 0; color: var(--cream); font-size: 26px; cursor: pointer; }
-    .hero { min-height: 740px; display: flex; align-items: center; position: relative; overflow: hidden; padding: 150px 0 90px; background: linear-gradient(90deg, rgba(16,16,15,.98) 0%, rgba(16,16,15,.87) 48%, rgba(16,16,15,.3) 100%), url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=85") center/cover; }
-    .hero::before { content:""; position:absolute; inset:0; background: radial-gradient(ellipse at 78% 45%, rgba(201,165,106,.13), transparent 42%); pointer-events:none; }
-    .hero-content { position: relative; max-width: 690px; animation: rise .9s both; }
-    .eyebrow { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-    .eyebrow::before { content:""; width: 34px; height: 1px; background: var(--gold); }
-    h1,h2,h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.12; }
-    h1 { font-size: clamp(48px, 7vw, 82px); max-width: 720px; letter-spacing: -.035em; }
-    h1 span { color: var(--gold); font-style: italic; }
-    .hero p { max-width: 520px; color: #c4bdb2; margin: 25px 0 32px; font-size: 16px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
-    .hero-note { margin-top: 62px; display: flex; gap: 34px; flex-wrap: wrap; color: var(--muted); font-size: 12px; }
-    .hero-note strong { color: var(--cream); font-size: 20px; display: block; font-family: "Playfair Display",serif; }
-    .hero-note span { color: var(--gold); }
-    .section { padding: 105px 0; }
-    .section-head { max-width: 650px; margin-bottom: 48px; }
-    .section-head h2 { font-size: clamp(35px, 4.5vw, 52px); margin-bottom: 15px; }
-    .section-head p { color: var(--muted); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
-    .photo-frame { min-height: 490px; position: relative; background: #28231c; overflow: hidden; }
-    .photo-frame img { width: 100%; height: 490px; object-fit: cover; display: block; filter: saturate(.72); transition: transform .7s; }
-    .photo-frame:hover img { transform: scale(1.045); }
-    .photo-frame::after { content:""; position:absolute; inset: 14px; border: 1px solid rgba(201,165,106,.55); pointer-events:none; }
-    .about-copy h2 { font-size: clamp(36px,4vw,50px); margin: 12px 0 20px; }
-    .about-copy p { color: var(--muted); margin-bottom: 17px; }
-    .checkline { color: var(--cream); margin-top: 24px; display: flex; gap: 12px; align-items: center; font-size: 14px; }
-    .checkline b { color: var(--gold); }
-    .services { background: #151513; }
-    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 17px; }
-    .service-card { background: var(--panel); border: 1px solid var(--line); padding: 30px 26px; min-height: 230px; transition: .3s; position: relative; overflow: hidden; }
-    .service-card::after { content:""; position:absolute; width:100px; height:100px; border:1px solid rgba(201,165,106,.15); border-radius:50%; right:-35px; bottom:-45px; transition:.4s; }
-    .service-card:hover { transform: translateY(-7px); border-color: rgba(201,165,106,.6); background: #20201c; }
-    .service-card:hover::after { transform: scale(1.5); }
-    .service-icon { color: var(--gold); font-size: 25px; margin-bottom: 22px; }
-    .service-card h3 { font-size: 23px; margin-bottom: 10px; }
-    .service-card p { color: var(--muted); font-size: 13px; min-height: 42px; }
-    .price { color: var(--gold); font-size: 20px; font-weight: 700; margin-top: 18px; }
-    .price small { color: var(--muted); font-size: 11px; font-weight: 400; }
-    .price-note { color: var(--muted); font-size: 11px; margin-top: 18px; }
-    .banner { padding: 58px 0; background: linear-gradient(100deg, #30271b, #181714); border-block: 1px solid rgba(201,165,106,.25); }
-    .banner-inner { display:flex; justify-content:space-between; align-items:center; gap:30px; }
-    .banner h2 { font-size: clamp(28px,4vw,40px); max-width: 650px; }
-    .banner p { color: #c4bdb2; margin-top: 8px; font-size: 14px; }
-    .reviews { background: #151513; }
-    .review-top { display:flex; align-items:end; justify-content:space-between; gap:20px; }
-    .review-score { display:flex; align-items:center; gap:13px; color:var(--muted); font-size:13px; }
-    .review-score strong { font-family:"Playfair Display"; font-size:38px; color:var(--cream); }
-    .stars { color: var(--gold); letter-spacing: 3px; }
-    .review-slider { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
-    .review { background:var(--panel); border:1px solid var(--line); padding:28px; min-height:230px; display:flex; flex-direction:column; }
-    .review p { color:#d4cec4; margin:18px 0 24px; font-size:14px; flex:1; }
-    .reviewer { border-top:1px solid var(--line); padding-top:16px; display:flex; justify-content:space-between; color:var(--muted); font-size:12px; }
-    .reviewer strong { color:var(--cream); font-size:13px; }
-    .dots { display:flex; justify-content:center; gap:8px; margin-top:25px; }
-    .dots button { width:7px; height:7px; border:0; border-radius:50%; background:#5d574d; cursor:pointer; }
-    .dots button.active { background:var(--gold); width:22px; border-radius:5px; }
-    .booking-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:65px; }
-    .booking-copy h2 { font-size: clamp(36px,4vw,49px); margin:12px 0 20px; }
-    .booking-copy p { color:var(--muted); margin-bottom:25px; }
-    .contact-line { display:flex; gap:13px; align-items:center; margin:16px 0; color:#d8d2c9; font-size:14px; }
-    .contact-line span { color:var(--gold); font-size:19px; width:25px; }
-    form { background:var(--panel); border:1px solid var(--line); padding:30px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-    .field { display:flex; flex-direction:column; gap:7px; }
-    .field.full { grid-column:1/-1; }
-    label { color:#d9d2c8; font-size:12px; }
-    input,select,textarea { width:100%; background:#10100f; color:var(--cream); border:1px solid var(--line); padding:13px 14px; border-radius:2px; outline:none; }
-    input:focus,select:focus,textarea:focus { border-color:var(--gold); }
-    textarea { min-height:90px; resize:vertical; }
-    form .btn { grid-column:1/-1; width:100%; }
-    footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:12px; }
-    .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
-    .footer-inner strong { color:var(--cream); }
-    .whatsapp-float { position:fixed; right:22px; bottom:22px; z-index:40; width:58px; height:58px; display:grid; place-items:center; border-radius:50%; background:var(--green); color:#062b14; font-size:27px; box-shadow:0 8px 28px rgba(37,211,102,.25); transition:.25s; }
-    .whatsapp-float:hover { transform:translateY(-5px) scale(1.06); }
-    .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity:1; transform:translateY(0); }
-    .toast { position:fixed; left:50%; bottom:25px; transform:translate(-50%,20px); opacity:0; background:#25241f; border:1px solid var(--gold); padding:12px 18px; z-index:100; transition:.3s; font-size:13px; pointer-events:none; }
-    .toast.show { opacity:1; transform:translate(-50%,0); }
-    @keyframes rise { from { opacity:0; transform:translateY(25px); } to { opacity:1; transform:translateY(0); } }
-    @media (max-width:850px) {
-      .nav-links { display:none; position:absolute; top:78px; left:0; width:100%; padding:22px; background:#151513; flex-direction:column; border-bottom:1px solid var(--line); }
-      .nav-links.open { display:flex; }
-      .menu-toggle { display:block; }
-      .nav > .btn { display:none; }
-      .about-grid,.booking-grid { grid-template-columns:1fr; gap:40px; }
-      .service-grid { grid-template-columns:repeat(2,1fr); }
-      .review-slider { grid-template-columns:1fr; }
-      .review { min-height:0; }
-      .banner-inner { align-items:flex-start; flex-direction:column; }
-      .hero { min-height:680px; }
-    }
-    @media (max-width:560px) {
-      .container { width:calc(100% - 32px); }
-      .section { padding:76px 0; }
-      .hero { min-height:690px; padding-top:130px; background-position:60% center; }
-      .hero p { font-size:14px; }
-      .hero-note { gap:22px; margin-top:45px; }
-      .service-grid { grid-template-columns:1fr; }
-      .photo-frame,.photo-frame img { min-height:350px; height:350px; }
-      form { grid-template-columns:1fr; padding:20px; }
-      .field.full,form .btn { grid-column:auto; }
-      .review-top { align-items:flex-start; flex-direction:column; }
-    }
-    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } .reveal { opacity:1; transform:none; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia Santo André | Estilo e tradição</title>
+<meta name="description" content="Barbearia Santo André. Cortes masculinos, barba e atendimento profissional. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10100f;--panel:#1b1a17;--gold:#c9a56a;--cream:#f3eee6;--muted:#aaa49a;--line:#ffffff1c;--green:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{background:var(--bg);color:var(--cream);font-family:"DM Sans",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:fixed;z-index:20;top:0;width:100%;background:#10100feF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:2px;font-size:13px}
+.logo b{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:700 19px Georgia}
+.logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px}
+.links{display:flex;gap:27px;font-size:13px;color:#d6d0c7}.links a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;background:var(--gold);color:#17130d;font-weight:700;border:1px solid var(--gold);border-radius:3px;font-size:13px;transition:.25s;cursor:pointer}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 25px #c9a56a35;background:#dfbd85}
+.outline{background:transparent;color:var(--cream)}.menu{display:none;background:none;border:0;color:white;font-size:26px}
+.hero{min-height:690px;padding:155px 0 80px;display:flex;align-items:center;background:linear-gradient(90deg,#10100f 4%,#10100fdf 50%,#10100f50),url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=85") center/cover}
+.hero-copy{max-width:680px;animation:up .9s both}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase;font-weight:700;margin-bottom:18px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
+h1{font-size:clamp(48px,7vw,82px);letter-spacing:-2px}h1 em{color:var(--gold)}
+.hero p{max-width:520px;color:#c4bdb2;margin:24px 0 30px}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.stats{display:flex;gap:38px;flex-wrap:wrap;margin-top:58px;color:var(--muted);font-size:12px}
+.stats strong{display:block;color:var(--cream);font:700 21px "Playfair Display"}
+section{padding:95px 0}.heading{max-width:650px;margin-bottom:42px}.heading h2,.about h2,.contact h2{font-size:clamp(35px,4vw,50px);margin:8px 0 15px}.heading p,.about p,.contact p{color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.photo{height:460px;overflow:hidden;border:1px solid #c9a56a70;padding:12px}
+.photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.7);transition:.6s}.photo:hover img{transform:scale(1.04)}
+.about p{margin:13px 0}.feature{margin-top:15px;color:#e8e1d7;font-size:14px}.feature span{color:var(--gold);margin-right:10px}
+.services,.reviews{background:#151513}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:var(--panel);border:1px solid var(--line);padding:27px;min-height:220px;transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-7px);border-color:#c9a56a99;background:#22211d}
+.symbol{font-size:25px;color:var(--gold);margin-bottom:16px}.card h3{font-size:22px;margin-bottom:9px}.card p{font-size:13px;color:var(--muted);min-height:42px}
+.price{font-size:20px;color:var(--gold);font-weight:700;margin-top:17px}.price small{font-size:11px;color:var(--muted);font-weight:400}
+.note{font-size:11px;color:var(--muted);margin-top:15px}
+.band{padding:50px 0;background:linear-gradient(100deg,#33291c,#191815);border-block:1px solid #c9a56a55}
+.band-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}.band h2{font-size:clamp(27px,4vw,39px)}.band p{color:var(--muted);font-size:14px;margin-top:8px}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.review{background:var(--panel);border:1px solid var(--line);padding:26px;min-height:205px;display:flex;flex-direction:column}
+.stars{color:var(--gold);letter-spacing:3px}.review p{font-size:14px;color:#d4cec4;margin:17px 0 23px;flex:1}
+.person{border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted)}.person strong{color:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+.info{margin-top:25px;color:#ddd5ca;font-size:14px}.info div{margin:13px 0}.info b{color:var(--gold);margin-right:10px}
+.contact-box{background:var(--panel);border:1px solid var(--line);padding:32px}
+.contact-box h3{font-size:26px;margin-bottom:12px}.contact-box p{margin-bottom:22px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}
+.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.float{position:fixed;z-index:30;right:22px;bottom:22px;width:59px;height:59px;border-radius:50%;background:var(--green);color:#07351a;display:grid;place-items:center;font-size:27px;box-shadow:0 8px 25px #25d36650;transition:.25s}
+.float:hover{transform:translateY(-5px) scale(1.06)}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.show{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@media(max-width:820px){.links{display:none;position:absolute;top:76px;left:0;width:100%;padding:22px;background:#171613;flex-direction:column;align-items:center}.links.open{display:flex}.menu{display:block}nav>.btn{display:none}.about-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.cards,.review-grid{grid-template-columns:1fr 1fr}.band-inner{align-items:flex-start;flex-direction:column}}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}section{padding:72px 0}.hero{min-height:680px;background-position:62% center}.cards,.review-grid{grid-template-columns:1fr}.photo{height:340px}.stats{gap:22px}.contact-box{padding:23px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <div class="topline"></div>
-  <header id="header">
-    <div class="container nav">
-      <a class="brand" href="#inicio" aria-label="Barbearia Santo André - início">
-        <span class="brand-mark">SA</span><span>BARBEARIA <small>SANTO ANDRÉ</small></span>
-      </a>
-      <nav class="nav-links" id="navLinks">
-        <a href="#sobre">A barbearia</a><a href="#servicos">Serviços</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a>
-      </nav>
-      <a class="btn" href="#contato">Agendar horário <span>↗</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="inicio">
-      <div class="container">
-        <div class="hero-content">
-          <div class="eyebrow">Tradição • Estilo • Cuidado</div>
-          <h1>Seu estilo merece <span>atenção.</span></h1>
-          <p>Uma barbearia tradicional em Santo André, com profissionais experientes, cortes masculinos e cuidado em cada detalhe.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#contato">Marcar meu horário <span>↗</span></a>
-            <a class="btn btn-outline" href="#servicos">Conhecer serviços</a>
-          </div>
-          <div class="hero-note">
-            <div><strong>10 anos</strong> de tradição</div>
-            <div><strong><span>★★★★★</span></strong> avaliações positivas</div>
-            <div><strong>Atendimento</strong> com cuidado</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="sobre">
-      <div class="container about-grid">
-        <div class="photo-frame reveal">
-          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85" alt="Interior de uma barbearia clássica" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#30271b,#171614)'">
-        </div>
-        <div class="about-copy reveal">
-          <div class="eyebrow">Nossa história</div>
-          <h2>O clássico nunca sai de estilo.</h2>
-          <p>A Barbearia Santo André é um espaço tradicional, com dez anos de mercado, dedicado a oferecer um atendimento profissional e atencioso.</p>
-          <p>Dos cortes masculinos ao cuidado com a barba e toalha quente, cada serviço é pensado para que você tenha uma boa experiência do início ao fim.</p>
-          <div class="checkline"><b>✦</b> Profissionais experientes e atenciosos</div>
-          <div class="checkline"><b>✦</b> Ambiente clássico e acolhedor</div>
-          <div class="checkline"><b>✦</b> Cuidado nos detalhes</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section services" id="servicos">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="eyebrow">O que fazemos</div>
-          <h2>Serviços & valores</h2>
-          <p>Escolha o cuidado ideal e agende seu horário. Os valores abaixo são sugestões de exemplo e devem ser confirmados/ajustados pela barbearia.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card reveal"><div class="service-icon">✂</div><h3>Corte masculino</h3><p>Corte clássico ou moderno, com acabamento caprichado.</p><div class="price">R$ 40 <small>/ sugestão</small></div></article>
-          <article class="service-card reveal"><div class="service-icon">◒</div><h3>Barba</h3><p>Modelagem e acabamento para deixar a barba alinhada.</p><div class="price">R$ 30 <small>/ sugestão</small></div></article>
-          <article class="service-card reveal"><div class="service-icon">♨</div><h3>Barba com toalha quente</h3><p>Um cuidado especial para uma experiência clássica.</p><div class="price">R$ 40 <small>/ sugestão</small></div></article>
-          <article class="service-card reveal"><div class="service-icon">✦</div><h3>Corte infantil</h3><p>Atendimento cuidadoso para os pequenos.</p><div class="price">R$ 40 <small>/ sugestão</small></div></article>
-          <article class="service-card reveal"><div class="service-icon">⌁</div><h3>Corte + barba</h3><p>Um visual completo com corte e barba no mesmo atendimento.</p><div class="price">R$ 65 <small>/ sugestão</small></div></article>
-          <article class="service-card reveal"><div class="service-icon">＋</div><h3>Consulte outros serviços</h3><p>Fale com a equipe para consultar opções e valores.</p><div class="price">Sob consulta</div></article>
-        </div>
-        <p class="price-note">* Preços ilustrativos. Substitua pelos valores oficiais antes de publicar o site.</p>
-      </div>
-    </section>
-
-    <section class="banner">
-      <div class="container banner-inner reveal">
-        <div><h2>Um bom corte começa com um bom atendimento.</h2><p>Reserve seu horário e venha conhecer a Barbearia Santo André.</p></div>
-        <a class="btn" href="#contato">Quero agendar <span>↗</span></a>
-      </div>
-    </section>
-
-    <section class="section reviews" id="avaliacoes">
-      <div class="container">
-        <div class="review-top section-head reveal">
-          <div><div class="eyebrow">Quem já passou por aqui</div><h2>O que dizem nossos clientes</h2><p>Algumas avaliações públicas compartilhadas no Google.</p></div>
-          <div class="review-score"><strong>★★★★★</strong><span>Comentários positivos<br>sobre atendimento e profissionais</span></div>
-        </div>
-        <div class="review-slider" id="reviewSlider">
-          <article class="review"><div class="stars">★★★★★</div><p>“Atendimento excepcional e ainda cuidaram do meu filho que deu muito trabalho. Foram sensacionais.”</p><div class="reviewer"><strong>Kleber Eduardo</strong><span>há 6 meses</span></div></article>
-          <article class="review"><div class="stars">★★★★★</div><p>“Excelente lugar com excelentes profissionais.”</p><div class="reviewer"><strong>Gabriela Jota Fernandes</strong><span>há 3 meses</span></div></article>
-          <article class="review"><div class="stars">★★★★★</div><p>“Excelente atendimento, muito profissional. Fui muito bem orientado em relação ao corte.”</p><div class="reviewer"><strong>Bruno Otaviano</strong><span>há 2 anos</span></div></article>
-        </div>
-        <div class="dots" aria-label="Navegação das avaliações"><button class="active" aria-label="Avaliações 1"></button><button aria-label="Avaliações 2"></button><button aria-label="Avaliações 3"></button></div>
-      </div>
-    </section>
-
-    <section class="section" id="contato">
-      <div class="container booking-grid">
-        <div class="booking-copy reveal">
-          <div class="eyebrow">Vamos conversar</div>
-          <h2>Agende seu próximo corte.</h2>
-          <p>Preencha os dados e o site abrirá uma conversa no WhatsApp com sua solicitação de horário.</p>
-          <div class="contact-line"><span>⌖</span><div>R. Santo André, 154 — Vila Assunção<br>Santo André — SP, 09020-230</div></div>
-          <div class="contact-line"><span>☎</span><div>(11) 4316-0047</div></div>
-          <div class="contact-line"><span>◷</span><div>Consulte a disponibilidade pelo WhatsApp.</div></div>
-        </div>
-        <form id="bookingForm" class="reveal">
-          <div class="field"><label for="nome">Seu nome</label><input id="nome" name="nome" placeholder="Como podemos te chamar?" required></div>
-          <div class="field"><label for="telefone">Seu telefone</label><input id="telefone" name="telefone" placeholder="(11) 99999-9999"></div>
-          <div class="field"><label for="servico">Serviço</label><select id="servico" name="servico" required><option value="">Selecione</option><option>Corte masculino</option><option>Barba</option><option>Barba com toalha quente</option><option>Corte infantil</option><option>Corte + barba</option></select></div>
-          <div class="field"><label for="data">Data desejada</label><input id="data" name="data" type="date"></div>
-          <div class="field full"><label for="mensagem">Observação (opcional)</label><textarea id="mensagem" name="mensagem" placeholder="Ex.: prefiro no período da tarde"></textarea></div>
-          <button class="btn" type="submit">Enviar pedido pelo WhatsApp <span>↗</span></button>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner"><div><strong>BARBEARIA SANTO ANDRÉ</strong> · Tradição e cuidado.</div><div>R. Santo André, 154 — Santo André/SP</div><div>© <span id="year"></span> Barbearia Santo André</div></div>
-  </footer>
-
-  <a class="whatsapp-float" id="whatsappFloat" href="#" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">◉</a>
-  <div class="toast" id="toast" role="status">Abrindo o WhatsApp…</div>
-
-  <script>
-    // IMPORTANTE: coloque aqui o número oficial do WhatsApp da barbearia,
-    // com código do país e DDD, somente números. Exemplo: 5511999999999.
-    const WHATSAPP_NUMBER = "5511999999999";
-
-    const header = document.getElementById("header");
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-    const floatButton = document.getElementById("whatsappFloat");
-    const toast = document.getElementById("toast");
-
-    window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 25));
-    menuToggle.addEventListener("click", () => {
-      const opened = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", opened);
-      menuToggle.textContent = opened ? "×" : "☰";
-    });
-    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.textContent = "☰";
-    }));
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-    function whatsappUrl(message) {
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    }
-    floatButton.href = whatsappUrl("Olá! Gostaria de informações sobre os serviços e horários da Barbearia Santo André.");
-    floatButton.addEventListener("click", event => {
-      if (WHATSAPP_NUMBER === "5511999999999") {
-        event.preventDefault();
-        toast.textContent = "Configure o número oficial do WhatsApp no código antes de publicar.";
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 3200);
-      }
-    });
-
-    document.getElementById("bookingForm").addEventListener("submit", event => {
-      event.preventDefault();
-      const data = new FormData(event.currentTarget);
-      const nome = data.get("nome");
-      const telefone = data.get("telefone") || "Não informado";
-      const servico = data.get("servico");
-      const dataEscolhida = data.get("data") || "A combinar";
-      const mensagem = data.get("mensagem") || "Sem observações";
-      const text = `Olá! Meu nome é ${nome}. Gostaria de solicitar um horário na Barbearia Santo André.\nServiço: ${servico}\nData desejada: ${dataEscolhida}\nTelefone: ${telefone}\nObservação: ${mensagem}`;
-      if (WHATSAPP_NUMBER === "5511999999999") {
-        toast.textContent = "Configure o número oficial do WhatsApp no código para ativar os pedidos.";
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 3200);
-        return;
-      }
-      window.open(whatsappUrl(text), "_blank", "noopener");
-    });
-
-    // Navegação simples entre grupos de avaliações no celular.
-    const reviews = [...document.querySelectorAll(".review")];
-    const dots = [...document.querySelectorAll(".dots button")];
-    dots.forEach((dot, index) => dot.addEventListener("click", () => {
-      dots.forEach(d => d.classList.remove("active"));
-      dot.classList.add("active");
-      if (window.innerWidth <= 850) reviews[index].scrollIntoView({ behavior: "smooth", block: "center" });
-      else reviews[index].animate([{ transform:"translateY(5px)", opacity:.6 },{ transform:"translateY(0)", opacity:1 }], { duration:350 });
-    }));
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+<header><nav class="wrap">
+<a class="logo" href="#inicio"><b>SA</b><span>BARBEARIA<small>SANTO ANDRÉ</small></span></a>
+<div class="links" id="links"><a href="#sobre">A barbearia</a><a href="#servicos">Serviços e preços</a><a href="#avaliacoes">Depoimentos</a><a href="#contato">Contato</a></div>
+<a class="btn" href="#" data-whatsapp>Agendar pelo WhatsApp ↗</a>
+<button class="menu" id="menu" aria-label="Abrir menu">☰</button>
+</nav></header>
+<main>
+<section class="hero" id="inicio"><div class="wrap hero-copy">
+<div class="eyebrow">Tradição • Estilo • Cuidado</div>
+<h1>Seu estilo merece <em>atenção.</em></h1>
+<p>Uma barbearia tradicional em Santo André, com profissionais experientes, cortes masculinos e cuidado em cada detalhe.</p>
+<div class="actions"><a class="btn" href="#" data-whatsapp>Agendar pelo WhatsApp ↗</a><a class="btn outline" href="#servicos">Conhecer serviços</a></div>
+<div class="stats"><div><strong>10 anos</strong>de tradição</div><div><strong>★★★★★</strong>avaliações positivas</div><div><strong>Atendimento</strong>com cuidado</div></div>
+</div></section>
+<section id="sobre"><div class="wrap about-grid">
+<div class="photo reveal"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85" alt="Ambiente de barbearia"></div>
+<div class="about reveal"><div class="eyebrow">Nossa história</div><h2>O clássico nunca sai de estilo.</h2>
+<p>A Barbearia Santo André é um espaço tradicional, com dez anos de mercado, dedicado a oferecer atendimento profissional e atencioso.</p>
+<p>Dos cortes masculinos ao cuidado com a barba e toalha quente, cada serviço é pensado para uma boa experiência.</p>
+<div class="feature"><span>✦</span>Profissionais experientes e atenciosos</div><div class="feature"><span>✦</span>Ambiente clássico e acolhedor</div><div class="feature"><span>✦</span>Cuidado em cada detalhe</div></div>
+</div></section>
+<section class="services" id="servicos"><div class="wrap">
+<div class="heading reveal"><div class="eyebrow">O que fazemos</div><h2>Serviços & valores</h2><p>Confira algumas opções e fale diretamente com a barbearia para confirmar disponibilidade e valores.</p></div>
+<div class="cards">
+<article class="card reveal"><div class="symbol">✂</div><h3>Corte masculino</h3><p>Corte clássico ou moderno, com acabamento caprichado.</p><div class="price">R$ 40</div></article>
+<article class="card reveal"><div class="symbol">◒</div><h3>Barba</h3><p>Modelagem e acabamento para deixar a barba alinhada.</p><div class="price">R$ 30</div></article>
+<article class="card reveal"><div class="symbol">♨</div><h3>Barba com toalha quente</h3><p>Um cuidado especial para uma experiência clássica.</p><div class="price">R$ 40</div></article>
+<article class="card reveal"><div class="symbol">✦</div><h3>Corte infantil</h3><p>Atendimento cuidadoso para os pequenos.</p><div class="price">R$ 40</div></article>
+<article class="card reveal"><div class="symbol">⌁</div><h3>Corte + barba</h3><p>Um visual completo no mesmo atendimento.</p><div class="price">R$ 65</div></article>
+<article class="card reveal"><div class="symbol">＋</div><h3>Outros serviços</h3><p>Converse com a equipe para consultar outras opções.</p><div class="price">Sob consulta</div></article>
+</div><p class="note">* Valores ilustrativos: confirme e substitua pelos preços oficiais antes de publicar.</p>
+</div></section>
+<section class="band"><div class="wrap band-inner reveal"><div><h2>Seu próximo corte começa aqui.</h2><p>Agende diretamente com a nossa equipe pelo WhatsApp.</p></div><a class="btn" href="#" data-whatsapp>Falar com a barbearia ↗</a></div></section>
+<section class="reviews" id="avaliacoes"><div class="wrap">
+<div class="heading reveal"><div class="eyebrow">Experiência dos clientes</div><h2>O que dizem sobre nós</h2><p>Depoimentos conforme as avaliações compartilhadas.</p></div>
+<div class="review-grid">
+<article class="review reveal"><div class="stars">★★★★★</div><p>“Atendimento excepcional e ainda cuidaram do meu filho que deu muito trabalho. Foram sensacionais.”</p><div class="person"><strong>Kleber Eduardo</strong> · há 6 meses</div></article>
+<article class="review reveal"><div class="stars">★★★★★</div><p>“Excelente lugar com excelentes profissionais.”</p><div class="person"><strong>Gabriela Jota Fernandes</strong> · há 3 meses</div></article>
+<article class="review reveal"><div class="stars">★★★★★</div><p>“Excelente atendimento, muito profissional. Fui muito bem orientado em relação ao corte.”</p><div class="person"><strong>Bruno Otaviano</strong> · há 2 anos</div></article>
+</div></div></section>
+<section id="contato"><div class="wrap contact-grid">
+<div class="contact reveal"><div class="eyebrow">Entre em contato</div><h2>Vamos marcar seu horário?</h2><p>Não existe agendamento dentro do site. Clique no botão e fale diretamente com a barbearia pelo WhatsApp para combinar o melhor dia e horário.</p>
+<div class="info"><div><b>⌖</b>R. Santo André, 154 — Vila Assunção, Santo André — SP</div><div><b>☎</b>(11) 4316-0047</div><div><b>◷</b>Horários: consulte pelo WhatsApp</div></div>
+</div>
+<div class="contact-box reveal"><h3>Atendimento direto pelo WhatsApp</h3><p>Envie uma mensagem para tirar dúvidas, consultar os preços e combinar seu horário com a equipe.</p><a class="btn" href="#" data-whatsapp>Conversar pelo WhatsApp ↗</a></div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><strong>BARBEARIA SANTO ANDRÉ</strong><span>R. Santo André, 154 — Santo André/SP</span><span>© <span id="year"></span> Barbearia Santo André</span></div></footer>
+<a class="float" href="#" data-whatsapp aria-label="Abrir WhatsApp">◉</a>
+<script>
+// TROQUE pelo número oficial da barbearia: código do país + DDD + número.
+// Exemplo fictício: 5511999999999. Use somente números, sem espaços ou símbolos.
+const NUMERO_WHATSAPP = "551143160047";
+const mensagem = "Olá! Encontrei o site da Barbearia Santo André e gostaria de consultar os serviços e combinar um horário.";
+document.querySelectorAll("[data-whatsapp]").forEach(botao=>{
+ botao.href = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
+ botao.target="_blank";botao.rel="noopener noreferrer";
+ botao.addEventListener("click",e=>{
+  if(NUMERO_WHATSAPP==="5511999999999"){e.preventDefault();alert("Antes de publicar, substitua NUMERO_WHATSAPP pelo número oficial da barbearia no código.");}
+ });
+});
+const menu=document.getElementById("menu"),links=document.getElementById("links");
+menu.addEventListener("click",()=>links.classList.toggle("open"));
+links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>links.classList.remove("open")));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){entry.target.classList.add("show");observer.unobserve(entry.target);}
+}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
