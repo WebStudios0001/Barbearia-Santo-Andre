@@ -123,9 +123,8 @@ const mensagem = "Olá! Encontrei o site da Barbearia Santo André e gostaria de
 document.querySelectorAll("[data-whatsapp]").forEach(botao=>{
  botao.href = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
  botao.target="_blank";botao.rel="noopener noreferrer";
- botao.addEventListener("click",e=>{
-  if(NUMERO_WHATSAPP==="5511999999999"){e.preventDefault();alert("Antes de publicar, substitua NUMERO_WHATSAPP pelo número oficial da barbearia no código.");}
- });
+ // Abre diretamente a conversa no WhatsApp da barbearia.
+
 });
 const menu=document.getElementById("menu"),links=document.getElementById("links");
 menu.addEventListener("click",()=>links.classList.toggle("open"));
